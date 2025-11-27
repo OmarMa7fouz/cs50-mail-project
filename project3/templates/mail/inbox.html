@@ -1,0 +1,92 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mail</title>
+    <link rel="stylesheet" href="{% static 'mail/styles.css' %}">
+</head>
+<body>
+    <header class="app-header">
+        <div class="brand">Mail</div>
+        <div class="user">
+            <img class="avatar" src="{% if request.user.is_authenticated and request.user.profile.avatar %}{{ request.user.profile.avatar.url }}{% else %}{% static 'mail/avatar-default.png' %}{% endif %}" alt="Avatar">
+            <span>{{ request.user.email|default:'guest@example.com' }}</span>
+            {% if request.user.is_authenticated %}
+                <a class="btn" href="{% url 'profile' %}">Profile</a>
+                <a class="btn" href="{% url 'logout' %}">Logout</a>
+            {% else %}
+                <a class="btn" href="{% url 'login' %}">Login</a>
+            {% endif %}
+        </div>
+    </header>
+
+    <nav class="app-nav">
+        <button id="inbox" class="btn">Inbox</button>
+        <button id="sent" class="btn">Sent</button>
+        <button id="archived" class="btn">Archive</button>
+        <button id="compose" class="btn btn-primary">Compose</button>
+    </nav>
+
+    <main class="app-main">
+        <div id="flash" class="flash" role="status" aria-live="polite"></div>
+
+        <section id="emails-view" class="view" aria-labelledby="mailbox-title">
+            <div class="view-toolbar">
+                <input id="search" class="search" type="search" placeholder="Search mail" autocomplete="off" />
+                <div class="toolbar-spacer"></div>
+                <button id="refresh" class="btn" title="Refresh">Refresh</button>
+                <button id="mark-all-read" class="btn" title="Mark all as read">Mark all read</button>
+                <span id="email-count" class="count-badge" aria-label="Email count">0</span>
+            </div>
+            <h2 id="mailbox-title" class="view-title">Inbox</h2>
+            <div id="emails-list" class="emails-list" role="list"></div>
+        </section>
+
+        <section id="email-view" class="view hidden" aria-labelledby="email-title">
+            <div class="email-panel">
+                <div class="email-panel__header">
+                    <button id="back-to-mailbox" class="btn btn-link">← Back</button>
+                    <div class="email-actions">
+                        <button id="reply" class="btn">Reply</button>
+                        <button id="archive" class="btn"></button>
+                    </div>
+                </div>
+                <div class="email-meta">
+                    <div><strong>From:</strong> <span id="detail-sender"></span></div>
+                    <div><strong>To:</strong> <span id="detail-recipients"></span></div>
+                    <div><strong>Subject:</strong> <span id="detail-subject"></span></div>
+                    <div><strong>Timestamp:</strong> <span id="detail-timestamp"></span></div>
+                </div>
+                <article id="detail-body" class="email-body"></article>
+            </div>
+        </section>
+
+        <section id="compose-view" class="view hidden" aria-labelledby="compose-title">
+            <h2 id="compose-title" class="view-title">Compose</h2>
+            <form id="compose-form" class="compose-form">
+                <label>
+                    <span>To</span>
+                    <input id="compose-recipients" type="text" placeholder="alice@example.com, bob@example.com" required />
+                </label>
+                <label>
+                    <span>Subject</span>
+                    <input id="compose-subject" type="text" placeholder="Subject" />
+                </label>
+                <label>
+                    <span>Message</span>
+                    <textarea id="compose-body" rows="10" placeholder="Write your message..."></textarea>
+                </label>
+                <div class="form-actions">
+                    <button type="submit" id="compose-submit" class="btn btn-primary">Send</button>
+                    <button type="button" id="compose-cancel" class="btn">Cancel</button>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <script src="{% static 'mail/inbox.js' %}"></script>
+</body>
+</html>
+

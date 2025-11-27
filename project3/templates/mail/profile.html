@@ -1,0 +1,41 @@
+{% load static %}
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Profile • Mail</title>
+    <link rel="stylesheet" href="{% static 'mail/styles.css' %}">
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="brand">Mail</div>
+      <nav>
+        <a class="btn" href="/">Back</a>
+      </nav>
+    </header>
+    <main class="app-main" style="max-width:720px">
+      <h1 class="view-title">Profile</h1>
+      <form method="post" enctype="multipart/form-data" class="compose-form">
+        {% csrf_token %}
+        <div style="display:flex; align-items:center; gap:16px;">
+          <img src="{% if profile.avatar %}{{ profile.avatar.url }}{% else %}{% static 'mail/avatar-default.png' %}{% endif %}" alt="Avatar" style="width:72px;height:72px;border-radius:999px;border:1px solid var(--border);object-fit:cover;" />
+          <label style="flex:1">
+            <span>Display name</span>
+            <input type="text" name="display_name" value="{{ profile.display_name }}" placeholder="Your name" />
+          </label>
+        </div>
+        <label>
+          <span>Change avatar</span>
+          <input type="file" name="avatar" accept="image/*" />
+        </label>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Save</button>
+          <a href="/" class="btn">Cancel</a>
+        </div>
+      </form>
+    </main>
+  </body>
+ </html>
+
+
